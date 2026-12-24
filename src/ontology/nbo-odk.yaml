@@ -59,5 +59,11 @@ robot:
     report_on:
       - nbo-base.owl
       - edit
+    # dc-properties left out: nbo-edit.owl uses dc:date, dc:contributor and dc:creator (816 assertions)
+    custom_sparql_checks:
+      - owldef-self-reference
+      - iri-range
+      - label-with-iri
+      - multiple-replaced_by
 workflows:
   - qc

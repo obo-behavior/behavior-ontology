@@ -2,6 +2,7 @@ id: nbo
 title: "Neuro Behavior Ontology"
 github_org: obo-behavior
 repo: behavior-ontology
+git_main_branch: master
 report_fail_on: ERROR
 export_formats:
   - owl
@@ -39,21 +40,30 @@ import_group:
     - id: uberon
       make_base: TRUE
     - id: ro
-      use_base: TRUE
+      use_variant: base
     - id: chebi
       make_base: TRUE
       mirror_from: http://purl.obolibrary.org/obo/upheno/chebi_slim.owl
     - id: pato
-      use_base: TRUE
+      use_variant: base
     - id: ncbitaxon
       mirror_from: http://purl.obolibrary.org/obo/ncbitaxon/subsets/taxslim.owl
       make_base: TRUE
       base_iris:
         - http://purl.obolibrary.org/obo/NCBITaxon_
 robot_java_args: '-Xmx8G'
-robot_report:
-  fail_on: ERROR
-  use_base_iris: TRUE
-  report_on:
-    - nbo-base.owl
-    - edit
+robot:
+  report:
+    fail_on: ERROR
+    use_base_iris: TRUE
+    report_on:
+      - nbo-base.owl
+      - edit
+    # dc-properties left out: nbo-edit.owl uses dc:date, dc:contributor and dc:creator (816 assertions)
+    custom_sparql_checks:
+      - owldef-self-reference
+      - iri-range
+      - label-with-iri
+      - multiple-replaced_by
+workflows:
+  - qc
